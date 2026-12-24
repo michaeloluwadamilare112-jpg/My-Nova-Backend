@@ -89,32 +89,51 @@ app.get("/api/about", (req, res) => {
    CHAT API
 ===================================== */
 
+
 app.post("/api/chat", async (req, res) => {
-
   try {
-
-    const { message } = req.body;
+    const { message, history = [] } = req.body;
 
     if (
       typeof message !== "string" ||
       !message.trim()
     ) {
-
       return res.status(400).json({
         success: false,
         error: "Please provide a valid message."
       });
-
     }
 
     if (message.length > 12000) {
-
       return res.status(413).json({
         success: false,
         error: "Message is too long."
       });
-
     }
+
+    if (
+      !Array.isArray(history) ||
+      history.length > 20
+    ) {
+      return res.status(400).json({
+        success: false,
+        error: "Invalid conversation history."
+      });
+    }
+
+    const validHistory = history.filter(item =>
+      item &&
+      ["user", "assistant"].includes(item.role) &&
+      typeof item.content === "string" &&
+      item.content.length <= 12000
+    );
+
+    const safeHistory = validHistory
+      .slice(-20)
+      .map(item => ({
+        role: item.role,
+        content: item.content
+      }));
 
     // AI connection will be added
     // in the next development stage.
@@ -126,30 +145,15 @@ app.post("/api/chat", async (req, res) => {
     });
 
   } catch (error) {
-
     console.error("Chat error:", error.message);
 
     return res.status(500).json({
       success: false,
       error: "An internal server error occurred."
     });
-
   }
-
 });
 
-/* =====================================
-   404 HANDLER
-===================================== */
-
-app.use((req, res) => {
-
-  res.status(404).json({
-    success: false,
-    error: "Route not found."
-  });
-
-});
 
 /* =====================================
    START SERVER
