@@ -17,11 +17,11 @@ const PORT = process.env.PORT || 3000;
 ===================================== */
 
 const allowedOrigins = [
-  "https://my-nova-ai-x15u.netlify.app",
+  process.env.FRONTEND_ORIGIN ||
+    "https://my-nova-ai-x15u.netlify.app",
   "http://localhost:3000",
   "http://127.0.0.1:3000"
 ];
-
 app.use(cors({
   origin: function (origin, callback) {
 
