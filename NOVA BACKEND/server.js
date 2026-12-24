@@ -70,6 +70,22 @@ app.get("/health", (req, res) => {
 });
 
 /* =====================================
+   NOVA IDENTITY
+===================================== */
+
+app.get("/api/about", (req, res) => {
+
+  res.status(200).json({
+    name: "NOVA AI",
+    creator: "Michael Olarinre",
+    nickname: "Black Dragon",
+    version: "1.0.0",
+    status: "online",
+    description: "An AI assistant created by Michael Olarinre, popularly known as Black Dragon."
+  });
+
+});
+/* =====================================
    CHAT API
 ===================================== */
 
