@@ -17,8 +17,8 @@ const PORT = process.env.PORT || 3000;
 ===================================== */
 
 const allowedOrigins = [
-  process.env.FRONTEND_ORIGIN ||
-    "https://my-nova-ai-x15u.netlify.app",
+  "https://blacgragon.netlify.app",
+  "https://my-nova-ai-x15u.netlify.app",
   "http://localhost:3000",
   "http://127.0.0.1:3000"
 ];
