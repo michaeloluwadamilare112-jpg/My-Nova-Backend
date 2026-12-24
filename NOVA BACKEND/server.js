@@ -2,7 +2,7 @@
 /* =====================================
    NOVA AI — BACKEND SERVER
 ===================================== */
-
+const NOVA_PERSONALITY = require("./nova-personality");
 require("dotenv").config();
 
 const express = require("express");
